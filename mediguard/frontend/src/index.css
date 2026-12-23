@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased font-sans selection:bg-teal-100 selection:text-teal-900 leading-normal;
+  }
+
+  /* Ensure Devanagari (Hindi / Marathi) text has comfortable vertical breathing room */
+  html[lang="hi"] body,
+  html[lang="mr"] body {
+    line-height: 1.65;
+  }
+}
+
+/* Senior Mode Global Enhancements */
+body.senior-mode {
+  @apply bg-amber-50/30 text-slate-950 text-senior-base leading-relaxed;
+}
+
+body.senior-mode button {
+  @apply min-h-[56px] text-lg font-bold tracking-wide;
+}
+
+body.senior-mode input,
+body.senior-mode select {
+  @apply min-h-[52px] text-lg;
+}
+
+/* Pulse animation for voice listening */
+@keyframes voice-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+.animate-voice-pulse {
+  animation: voice-pulse 1.8s ease-in-out infinite;
+}
